@@ -1117,6 +1117,87 @@ class Tree(Browser):
         expect(page.locator("#menu")).to_be_hidden()
 
 
+@unittest.skipUnless(sync_playwright, "Playwright is not installed")
+class Moving(Browser):
+    """How the board gets from one state to the next: what stays, and what the hand can take over."""
+
+    example = SKILL / "example" / "birthday" / "exhibit.json"
+    window = "() => { const m = new DOMMatrix(getComputedStyle(document.getElementById('world')).transform); return [m.e, m.f, m.a]; }"
+
+    def at(self, page, nid):
+        return page.evaluate("i => { const m = new DOMMatrix(document.querySelector(`.n[data-id='${i}']`).style.transform); return [m.e, m.f]; }", nid)
+
+    def test_area_that_was_not_touched_keeps_its_column_when_an_idea_is_taken_off(self):
+        page = self.open(size=(1280, 800))
+        before = self.at(page, "fixed")
+        self.thing(page, "eat").evaluate("e => e.click()")
+        page.keyboard.press("Backspace")
+        expect(page.locator("#tell")).to_contain_text("took off")
+        self.assertEqual(self.at(page, "fixed"), before)
+
+    def test_areas_stand_after_a_reload_where_they_stood_before(self):
+        page = self.open(size=(1280, 800))
+        before = self.at(page, "fixed")
+        self.thing(page, "eat").evaluate("e => e.click()")
+        page.keyboard.press("Backspace")
+        self.saved(page)
+        page.reload()
+        page.wait_for_selector(".idea")
+        self.assertEqual(self.at(page, "fixed"), before)
+
+    def test_ground_goes_along_with_the_ideas(self):
+        page = self.open(reduced_motion="no-preference")
+        page.locator("#fit").click()
+        page.wait_for_function("() => new DOMMatrix(getComputedStyle(document.getElementById('world')).transform).a < .9")
+        z, dots = page.evaluate("() => [new DOMMatrix(getComputedStyle(document.getElementById('world')).transform).a, parseFloat(document.getElementById('dots').style.backgroundSize)]")
+        self.assertAlmostEqual(dots, 26 * z * (2 if z < .55 else 1), delta=.1)
+
+    def test_wheel_in_the_middle_of_a_move_goes_on_from_what_is_seen(self):
+        page = self.open(reduced_motion="no-preference")
+        page.mouse.move(700, 400)
+        steps = page.evaluate("""async () => {
+          const z = () => new DOMMatrix(getComputedStyle(document.getElementById('world')).transform).a, frame = () => new Promise(requestAnimationFrame);
+          document.getElementById('fit').click();
+          while (z() > .85) await frame();
+          document.getElementById('view').dispatchEvent(new WheelEvent('wheel', {deltaY: 3, clientX: 700, clientY: 400, bubbles: true, cancelable: true}));
+          const seen = z(); await frame(); await frame(); await frame();
+          return [seen, z()];
+        }""")
+        self.assertAlmostEqual(steps[0], steps[1], delta=.02)
+
+    def test_board_thrown_past_its_edge_comes_back(self):
+        page = self.open(reduced_motion="no-preference")
+        rest = page.evaluate(self.window)
+        page.mouse.move(900, 300)
+        page.mouse.down()
+        page.mouse.move(900, 800, steps=5)
+        page.mouse.up()
+        page.wait_for_function("() => !document.getElementById('view').classList.contains('moving')")
+        self.assertLess(page.evaluate(self.window)[1], rest[1] + 60)
+
+    def test_undo_brings_what_came_back_into_the_window(self):
+        page = self.open(size=(1280, 800))
+        self.thing(page, "d-meal").evaluate("e => e.click()")
+        page.keyboard.press("Backspace")
+        page.keyboard.press("Escape")
+        page.keyboard.press("Escape")
+        page.keyboard.press("ControlOrMeta+z")
+        expect(self.thing(page, "d-meal")).to_be_in_viewport()
+
+    def test_what_is_taken_off_leaves_nothing_behind(self):
+        page = self.open(reduced_motion="no-preference")
+        things = page.locator("#world .leaf:visible")
+        count = things.count()
+        self.thing(page, "ask").click()
+        page.keyboard.press("Backspace")
+        expect(things).to_have_count(count - 1)
+
+    def test_what_the_agent_adds_is_ringed_as_it_comes(self):
+        page = self.open()
+        subprocess.run([sys.executable, "-B", str(SCRIPT), "propose", str(self.folder), "money", "--title", "Split the bill", "--why", "x", "--against", "y", "--own", "recommendation"], check=True, capture_output=True, timeout=60)
+        expect(page.locator(".n.new")).to_contain_text("Split the bill")
+
+
 class Row(Case):
     """Two boards in one folder, open at one address."""
 
