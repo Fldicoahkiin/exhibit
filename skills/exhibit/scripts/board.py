@@ -101,6 +101,7 @@ SANDBOX = "sandbox allow-scripts allow-forms allow-popups allow-popups-to-escape
 BODY = 1_000_000
 DROP = 50_000_000
 LOG = 1000
+COMPARED = ("kind", "key", "text", "parent", "rel", "state", "verdict", "holds", "off")  # what makes an idea another one, as board.html compares them
 ROW = ".boards"  # beside boards that are opened together: the order they stand in, and which are put away
 IDLE = 3 * 24 * 3600  # long enough to come back to after a night or a weekend: a board nobody has open and no agent listens to stops by itself
 WATCH = 0.8
@@ -1232,7 +1233,9 @@ def export_row(top, out):
     for n in names:
         (out / n).mkdir(parents=True)
         export(found[n], out / n / "index.html", {"boards": row, "here": n, "site": "../"})
-        (out / n / "board").write_text(json.dumps({k: loaded[n].get(k) for k in ("nodes", "lang", "folder")}, ensure_ascii=False), encoding="utf-8")
+        # what the list of another board says of this one: how many ideas or pages it has, and what differs
+        nodes = {i: {k: x.get(k) for k in COMPARED} for i, x in loaded[n]["nodes"].items()}
+        (out / n / "board").write_text(json.dumps({"nodes": nodes, "lang": loaded[n].get("lang"), "folder": "folder" in loaded[n]}, ensure_ascii=False), encoding="utf-8")
     export(found[names[0]], out / "index.html", {"boards": row, "here": names[0], "site": "./"})
 
 

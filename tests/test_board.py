@@ -1272,9 +1272,19 @@ class Site(Row):
         self.assertEqual(r.returncode, 0, r.stderr)
 
     def test_site_holds_no_path_of_this_machine(self):
-        for f in self.site.rglob("*"):
-            if f.is_file():
-                self.assertNotIn(str(self.top.resolve()), f.read_text(encoding="utf-8"))
+        """Neither do the pages of a folder, whose board knows where the folder is."""
+        (self.top / "pages").mkdir()
+        (self.top / "pages" / "note.md").write_text("A note", encoding="utf-8")
+        server = subprocess.Popen([sys.executable, "-B", str(SCRIPT), "open", str(self.top / "pages"), "--port", "0"], stdout=subprocess.PIPE, text=True)
+        self.addCleanup(server.stdout.close)
+        server.stdout.readline()
+        server.terminate()
+        server.wait(30)
+        site = self.folder.parent / "with-pages"
+        r = self.run_("export", self.top, site)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertTrue((site / "pages" / "index.html").is_file())
+        self.assertEqual([str(f) for f in site.rglob("*") if f.is_file() and str(self.top.resolve()) in f.read_text(encoding="utf-8")], [])
 
     def test_folder_that_holds_something_is_not_written_over(self):
         r = self.run_("export", self.top, self.site)
