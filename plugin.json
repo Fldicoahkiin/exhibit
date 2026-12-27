@@ -1,0 +1,7 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "exhibit",
+  "version": "0.16.0",
+  "description": "Lay an agent's reasoning out on a board you both change: your exact words on one side, what follows from them on the other, each idea tied to what it rests on.",
+  "license": "MIT"
+}

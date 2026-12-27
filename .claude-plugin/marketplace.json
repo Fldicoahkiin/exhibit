@@ -1,0 +1,13 @@
+{
+  "name": "exhibit",
+  "owner": {
+    "name": "Fldicoahkiin"
+  },
+  "plugins": [
+    {
+      "name": "exhibit",
+      "source": "./",
+      "description": "Lay an agent's reasoning out on a board you both change: your exact words on one side, what follows from them on the other, each idea tied to what it rests on."
+    }
+  ]
+}
