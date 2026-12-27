@@ -46,7 +46,7 @@
    "id": "none",
    "kind": "file",
    "path": "README.md",
-   "lines": 122,
+   "lines": 130,
    "short": "The guide: what was not studied"
   },
   {
@@ -60,7 +60,7 @@
    "id": "tests",
    "kind": "file",
    "path": "README.md",
-   "lines": 144,
+   "lines": 152,
    "short": "What the tests run in"
   },
   {
@@ -91,7 +91,7 @@
    "id": "round",
    "kind": "file",
    "path": "skills/exhibit/SKILL.md",
-   "lines": 135,
+   "lines": 118,
    "short": "For the agent: read and answered"
   },
   {

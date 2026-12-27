@@ -241,24 +241,22 @@ class Refuses(unittest.TestCase):
 
 
 class Introduction(unittest.TestCase):
-    """The board that introduces exhibit, in docs/introduction: it cites the guide by line, and is kept as a file to download."""
+    """The boards shown at the project's page: they cite the guide by line, so a line that moved has to be cited anew."""
 
-    folder = SKILL.parent.parent / "docs" / "introduction"
-
-    def holds(self, document, download):
+    def builds(self, document):
         with tempfile.TemporaryDirectory() as tmp:
-            r = subprocess.run([sys.executable, "-B", str(BUILD), str(self.folder / document), tmp + "/board"], capture_output=True, text=True, timeout=60)
+            r = subprocess.run([sys.executable, "-B", str(BUILD), str(document), tmp + "/board"], capture_output=True, text=True, timeout=60)
             self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
-            built = json.loads(Path(tmp, "board", "board.json").read_text(encoding="utf-8"))["nodes"]
-        kept = (self.folder / download).read_text(encoding="utf-8")
-        self.assertEqual([n["key"] for n in built.values() if json.dumps(n["key"], ensure_ascii=False)[1:-1] not in kept], [])
-        self.assertEqual([n["text"] for n in built.values() if json.dumps(n["text"], ensure_ascii=False)[1:-1] not in kept], [])
 
-    def test_english_board_cites_what_stands_there_and_the_download_says_the_same(self):
-        self.holds("en.json", "exhibit.html")
+    def test_english_introduction_cites_what_stands_there(self):
+        self.builds(SKILL.parent.parent / "docs" / "introduction" / "en.json")
 
-    def test_chinese_board_cites_what_stands_there_and_the_download_says_the_same(self):
-        self.holds("zh.json", "exhibit.zh.html")
+    def test_chinese_introduction_cites_what_stands_there(self):
+        self.builds(SKILL.parent.parent / "docs" / "introduction" / "zh.json")
+
+    def test_second_birthday_board_cites_what_stands_there(self):
+        self.builds(SKILL / "example" / "birthday" / "garden.json")
+
 
 if __name__ == "__main__":
     unittest.main()

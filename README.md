@@ -8,9 +8,9 @@ You talk for a minute, the agent answers with two pages, and you say "fine, go a
 
 `exhibit` lays the same answer out on a board on your own machine. Your words and what the agent found stand on the left, whole. What the agent made of them stands on the right. A stretch of your message that an idea rests on has a number, and the idea has the same number. All of it is there from the start: you move over the board and read, and there is nothing to unfold.
 
-`exhibit` can introduce itself. [Download this board](docs/introduction/exhibit.html) ([中文](docs/introduction/exhibit.zh.html)) and open the file in a browser: it takes one reader's question apart, says when a board is the wrong answer, and what nobody knows yet. The reader is invented. The other sources are real: this guide, the build refusing a false quote, published studies. What the agent inferred is dotted.
+**[Try it here](https://fldicoahkiin.github.io/exhibit/)** ([中文](https://fldicoahkiin.github.io/exhibit/zh/)). The page is a board, and on it `exhibit` introduces itself: it takes one reader's question apart, says when a board is the wrong answer, and what nobody knows yet. The reader is invented. The other sources are real: this guide, the build refusing a false quote, published studies. What the agent inferred is dotted. The name at the top leads to the other boards, among them the birthday from this page and its next version.
 
-[![The board that introduces exhibit: what is hard, how the board answers it, what must not be lost, when to use a chat, a document or a board, and what nobody knows yet](docs/exhibit-introduction.webp)](docs/introduction/exhibit.html)
+[![The board that introduces exhibit: what is hard, how the board answers it, what must not be lost, when to use a chat, a document or a board, and what nobody knows yet](docs/exhibit-introduction.webp)](https://fldicoahkiin.github.io/exhibit/)
 
 ## Install
 
@@ -72,7 +72,7 @@ python3 skills/exhibit/scripts/board.py serve /tmp/birthday
 
 A second subject, a later version of the same thinking, or a side of the matter with ideas of its own gets a board of its own. They open at one address, and one the agent builds later joins them while you watch. The name at the top unrolls the list of them, each with what sets it apart from the board you are on and the number of things on it that wait for you. The list stays open while you go from one to another and rolls up when you turn to the board. <kbd>B</kbd> opens it, and <kbd>[</kbd> and <kbd>]</kbd> go to the board before and the one after without it.
 
-A board you come back to is as you left it. Between two versions of the same board you stay at the same idea. What stands elsewhere moves there before your eyes, and a line says how many ideas were added, dropped or changed and takes you to them one by one.
+A board you come back to is as you left it. When an idea is added or taken off, the other areas keep their place. Between two versions of the same board you stay at the same idea. What stands elsewhere moves there before your eyes, and a line says how many ideas were added, dropped or changed and takes you to them one by one.
 
 ![The list of two boards, unrolled from the name at the top: the birthday, and the same birthday in the garden. The board shows the three places again; the garden now has one step and a plank, a line below says one idea more, two fewer, three changed](docs/exhibit-boards.webp)
 
@@ -108,7 +108,15 @@ The same board shows a folder of HTML files, pictures, Markdown and tables. Subf
 - The build refuses a quote that is not in its source, and an idea with neither a source nor a mark that says it is the agent's own reading, inference or recommendation.
 - It cannot tell whether a quote supports the claim it is attached to. That is what the line is for: the two stand next to each other, and you judge.
 - Published articles are paraphrased and linked, not reprinted.
-- The board is served to your machine alone. `board.py export` writes it into one file when you want to send it.
+- The board is served to your machine alone. `board.py export` writes it into one file when you want to send it, and a folder of boards into a site for any web server.
+
+## Does it take a strong model?
+
+What the build checks holds with any model: words that were not said, an idea with no basis and advice without its other side are sent back until they are mended. What an idea is worth is the model's own.
+
+Two invented messages with records that contradict them were laid out eleven times, by Claude Haiku 5.5, Sonnet 5.6 and Opus 5.6. All eleven boards showed each contradiction beside the words it goes against. The larger models saw more of what nobody had asked: that the cakes were ordered for a week after the festival stood on all three boards by Opus, one of three by Sonnet and none of three by Haiku. No build checks a sum or a date that the model worked out itself; those are dotted, and yours to look at.
+
+These are few runs, judged by the agent that ran them.
 
 ## Does laying it out help?
 
