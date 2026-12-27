@@ -4,6 +4,7 @@ The browser tests run when Playwright and its Chromium are installed, and are sk
 Run from the repository root: python3 -m unittest discover tests
 """
 import base64
+import functools
 import io
 import json
 import os
@@ -19,7 +20,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import zipfile
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from http.server import BaseHTTPRequestHandler, SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 try:
@@ -34,6 +35,11 @@ HANDOVER = {"ops": [], "say": "please look at what I changed", "by": "you", "wai
 
 def agree(idea):
     return {"ops": [{"op": "set", "id": idea, "fields": {"verdict": "agree"}}], "say": "“%s”: agree" % idea, "by": "you"}
+
+
+class QuietFiles(SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
 
 
 class Case(unittest.TestCase):
@@ -1254,6 +1260,58 @@ class Row(Case):
                 return
             end.wait(.1)
         self.fail("it did not happen")
+
+
+class Site(Row):
+    """The boards of a folder, exported to stand on any web server."""
+
+    def setUp(self):
+        super().setUp()
+        self.site = self.folder.parent / "site"
+        r = self.run_("export", self.top, self.site)
+        self.assertEqual(r.returncode, 0, r.stderr)
+
+    def test_site_holds_no_path_of_this_machine(self):
+        for f in self.site.rglob("*"):
+            if f.is_file():
+                self.assertNotIn(str(self.top.resolve()), f.read_text(encoding="utf-8"))
+
+    def test_folder_that_holds_something_is_not_written_over(self):
+        r = self.run_("export", self.top, self.site)
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("is not empty", r.stderr)
+
+
+@unittest.skipUnless(sync_playwright, "Playwright is not installed")
+class SiteInTheBrowser(Site, Browser):
+    def open_site(self):
+        handler = functools.partial(QuietFiles, directory=str(self.site))
+        server = ThreadingHTTPServer(("127.0.0.1", 0), handler)
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        self.addCleanup(server.server_close)
+        self.addCleanup(server.shutdown)
+        return self.open("http://127.0.0.1:%d/" % server.server_port)
+
+    def test_address_opens_on_the_first_board_and_the_list_leads_to_the_next(self):
+        page = self.open_site()
+        self.assertEqual(page.title(), "First")
+        page.locator("#which").click()
+        page.locator("#boards a", has_text="Second").click()
+        page.wait_for_url("**/second/")
+        self.assertEqual(page.title(), "Second")
+
+    def test_changes_can_be_tried_and_taken_along_as_text(self):
+        page = self.open_site()
+        expect(page.locator("#state")).to_have_text("Try it: nothing is kept")
+        expect(page.locator("#handover")).to_be_hidden()
+        self.thing(page, "one-way").click()
+        page.keyboard.press("y")
+        expect(page.locator("#handover")).to_have_text("Copy my changes")
+
+    def test_list_offers_nothing_that_needs_a_server(self):
+        page = self.open_site()
+        page.locator("#which").click()
+        expect(page.locator("#boards .more, #boards .open")).to_have_count(0)
 
 
 class Together(Row):

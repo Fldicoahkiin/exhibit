@@ -29,11 +29,12 @@
                                      the ideas stand on them, and what holds there (- reads it from stdin); see references/model.md
   board.py seen DIR                  the hand-over is dealt with and needs no answer on the board
   board.py doing DIR WHAT [--on ID]  say what you are at, in a few words, when it takes more than a minute; the person sees it at once
-  board.py export DIR OUT.html       the board as one file that opens without a server
+  board.py export DIR OUT.html       the board as one file that opens without a server. With a folder of boards, OUT is a new
+                                     folder: a site of all of them, to put on any web server, such as GitHub Pages
   board.py stop DIR                  stop the server
   board.py list                      the boards on this machine, and where each is open
 
-serve, wait, read, show and stop take a folder of boards as well; every other command takes the folder of one board.
+serve, wait, read, show, stop and export take a folder of boards as well; every other command takes the folder of one board.
 
 PARENT is the id of a group or an idea, or `loose`. --own reading|inference|recommendation marks a step
 of your own, --joins so|because|but|or|and says what an idea does to the one it stands under.
@@ -1219,7 +1220,23 @@ def put_source(folder, a):
     send(folder, {"ops": [{"op": "set", "id": nid, "fields": n}], "say": SAYS[b["lang"]]["source"] % n["key"], "did": "source"})
 
 
-def export(folder, out):
+def export_row(top, out):
+    """The boards of a folder as a site that needs no server of its own: `out` opens the first, and the list at the head leads to the others."""
+    found, kept, out = standing(top), Room(top).kept(), Path(out)
+    names = [n for n in kept["order"] if n in found] + sorted((n for n in found if n not in kept["order"]), key=lambda n: born(found[n]))
+    names = [n for n in names if n not in kept["away"]]
+    if out.exists() and (not out.is_dir() or any(out.iterdir())):
+        sys.exit("nothing written: %s is there already and is not empty" % out)
+    loaded = {n: Board(found[n]).load() for n in names}
+    row = [{"name": n, "title": b["title"], "waits": 0, "away": False, "pages": "folder" in b} for n, b in loaded.items()]
+    for n in names:
+        (out / n).mkdir(parents=True)
+        export(found[n], out / n / "index.html", {"boards": row, "here": n, "site": "../"})
+        (out / n / "board").write_text(json.dumps({k: loaded[n].get(k) for k in ("nodes", "lang", "folder")}, ensure_ascii=False), encoding="utf-8")
+    export(found[names[0]], out / "index.html", {"boards": row, "here": names[0], "site": "./"})
+
+
+def export(folder, out, beside=None):
     """One file with every page inside it. It keeps no changes: the person copies them out."""
     b, files = Board(folder).load(), {}
     for n in b["nodes"].values():
@@ -1236,6 +1253,7 @@ def export(folder, out):
                 files[n["file"]] = "data:%s;base64,%s" % (TYPES[f.suffix.lower()], base64.b64encode(f.read_bytes()).decode("ascii"))
     for k in ("base", "root", "log", "folder", "made"):
         b.pop(k, None)
+    b.update(beside or {})
     html = (HERE / "board.html").read_text(encoding="utf-8").replace(MARK, script(dict(b, log=[]))).replace(FILES, script(files))
     Path(out).write_text(html, encoding="utf-8", newline="\n")
     size = len(html.encode("utf-8"))
@@ -1310,7 +1328,7 @@ def main(argv):
     row = standing(folder) if problem and folder.is_dir() else {}
     if problem and not row:
         sys.exit("no board in %s; build.py makes one" % folder)
-    if row and a.cmd not in ("serve", "wait", "read", "show", "stop"):
+    if row and a.cmd not in ("serve", "wait", "read", "show", "stop", "export"):
         sys.exit("%s holds %d boards; `%s` takes the folder of one:\n%s" % (folder, len(row), a.cmd, "\n".join("  %s" % f for f in row.values())))
     if not row:
         own(folder)
@@ -1330,7 +1348,7 @@ def main(argv):
             sys.exit("this board is open together with others; `stop` takes their folder: %s" % beside)
         print("stopped" if ask(folder, "/stop", {}) is not None else "not running")
     elif a.cmd == "export":
-        export(folder, a.out)
+        (export_row if row else export)(folder, a.out)
     elif a.cmd == "page":
         put_page(folder, a)
     elif a.cmd == "view":
