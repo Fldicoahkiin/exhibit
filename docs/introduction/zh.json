@@ -31,22 +31,22 @@
   {
    "id": "judge",
    "kind": "file",
-   "path": "docs/exhibit.md",
-   "lines": 81,
+   "path": "README.md",
+   "lines": 109,
    "short": "说明书：它查不了什么"
   },
   {
    "id": "local",
    "kind": "file",
-   "path": "docs/exhibit.md",
-   "lines": 83,
+   "path": "README.md",
+   "lines": 111,
    "short": "说明书：板放在哪"
   },
   {
    "id": "none",
    "kind": "file",
-   "path": "docs/exhibit.md",
-   "lines": 94,
+   "path": "README.md",
+   "lines": 122,
    "short": "说明书：研究没试过它"
   },
   {
@@ -60,7 +60,7 @@
    "id": "tests",
    "kind": "file",
    "path": "README.md",
-   "lines": 113,
+   "lines": 144,
    "short": "测试在什么浏览器里跑"
   },
   {

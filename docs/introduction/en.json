@@ -31,22 +31,22 @@
   {
    "id": "judge",
    "kind": "file",
-   "path": "docs/exhibit.md",
-   "lines": 81,
+   "path": "README.md",
+   "lines": 109,
    "short": "The guide: what it cannot check"
   },
   {
    "id": "local",
    "kind": "file",
-   "path": "docs/exhibit.md",
-   "lines": 83,
+   "path": "README.md",
+   "lines": 111,
    "short": "The guide: where the board is"
   },
   {
    "id": "none",
    "kind": "file",
-   "path": "docs/exhibit.md",
-   "lines": 94,
+   "path": "README.md",
+   "lines": 122,
    "short": "The guide: what was not studied"
   },
   {
@@ -60,7 +60,7 @@
    "id": "tests",
    "kind": "file",
    "path": "README.md",
-   "lines": 113,
+   "lines": 144,
    "short": "What the tests run in"
   },
   {

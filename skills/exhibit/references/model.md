@@ -159,7 +159,7 @@ Each source has an `id` (1 to 40 letters, digits, `_`, `.`, `-`) and a `kind`. A
 - `by`, `url` and `gist` are required. `gist` is a paraphrase in the language of the board: the board links to a published text and does not reprint it. It is marked as a paraphrase, so keep it to what the passage says.
 - `find` is 8 to 160 characters of the source's own wording: long enough to mark one place for the reader to search for, short enough that the board does not reprint the text.
 - `copy` is the path of a saved copy of the source's text as plain text, without markup; a phrase with a tag inside it is not found in saved HTML. The copy stays on disk and never enters the board. With a copy and a `find`, the check confirms that `find` occurs in the copy as whole words (case, spacing and quote style aside) and marks the source `checked`. With a copy it also refuses a `gist` or `short` that repeats 60 characters of the copy in a row. A passage with no copy, or with a copy and no `find`, is not checked, and the count the build prints and the board both say so.
-- `origin` names where the claim started, so that two articles repeating one study can be told from two studies. `awase:research` supplies it.
+- `origin` names where the claim started, so that two articles repeating one study can be told from two studies. The `research` skill of [awase](https://github.com/Fldicoahkiin/awase) supplies it.
 - `behind` says who is behind the source, for the person to weigh it.
 
 A passage is cited whole, without `q`.

@@ -2,15 +2,36 @@
 
 See which of your words the agent built on, and what the rest stands on.
 
-![A voice message about a father's seventieth birthday, whole and marked with numbers, beside what an agent made of it. “Dad: no fuss this year” is pressed, and its chain runs out from it. Further along, the garden has a question mark where nobody has looked at the steps. A line to the agent says there is one step and a plank; the agent reads it, works on it and answers, and the question mark becomes a point. A second board, in the garden, joins the list; on it, what differs from the first is ringed](exhibit-demo.webp)
+![A voice message about a father's seventieth birthday, whole and marked with numbers, beside what an agent made of it. “Dad: no fuss this year” is pressed, and its chain runs out from it. Further along, the garden has a question mark where nobody has looked at the steps. A line to the agent says there is one step and a plank; the agent reads it, works on it and answers, and the question mark becomes a point. A second board, in the garden, joins the list; on it, what differs from the first is ringed](docs/exhibit-demo.webp)
 
 You talk for a minute, the agent answers with two pages, and you say "fine, go ahead" to something you have not checked. The points you made are in there somewhere, reworded, between things the agent assumed and things it looked up, and nothing on the page tells them apart.
 
 `exhibit` lays the same answer out on a board on your own machine. Your words and what the agent found stand on the left, whole. What the agent made of them stands on the right. A stretch of your message that an idea rests on has a number, and the idea has the same number. All of it is there from the start: you move over the board and read, and there is nothing to unfold.
 
-`exhibit` can introduce itself. [Download this board](introduction/exhibit.html) ([中文](introduction/exhibit.zh.html)) and open the file in a browser: it takes one reader's question apart, says when a board is the wrong answer, and what nobody knows yet. The reader is invented. The other sources are real: this guide, the build refusing a false quote, published studies. What the agent inferred is dotted.
+`exhibit` can introduce itself. [Download this board](docs/introduction/exhibit.html) ([中文](docs/introduction/exhibit.zh.html)) and open the file in a browser: it takes one reader's question apart, says when a board is the wrong answer, and what nobody knows yet. The reader is invented. The other sources are real: this guide, the build refusing a false quote, published studies. What the agent inferred is dotted.
 
-[![The board that introduces exhibit: what is hard, how the board answers it, what must not be lost, when to use a chat, a document or a board, and what nobody knows yet](exhibit-introduction.webp)](introduction/exhibit.html)
+[![The board that introduces exhibit: what is hard, how the board answers it, what must not be lost, when to use a chat, a document or a board, and what nobody knows yet](docs/exhibit-introduction.webp)](docs/introduction/exhibit.html)
+
+## Install
+
+Claude Code:
+
+```
+/plugin marketplace add Fldicoahkiin/exhibit
+/plugin install exhibit@exhibit
+```
+
+Agents that read Agent Skills:
+
+```
+npx skills add Fldicoahkiin/exhibit
+```
+
+eta (a workbench for always-on agents that loads Agent Plugins): add `Fldicoahkiin/exhibit` as a git source in eta's settings, or put a checkout in `~/.eta/plugins/exhibit/`.
+
+The board is built and served by scripts that ship in the skill. They need Python 3.9 or later and nothing else, and `git` when a board cites commits or a file as it was at a commit.
+
+Then ask your agent to take something apart: a message you wrote, a decision you are stuck on, a report you have to judge. In Claude Code the command is `/exhibit:exhibit`.
 
 ## The shape follows the thought
 
@@ -26,13 +47,13 @@ It has to be a surprise, so ten people wait behind a door, but that is a fuss, b
 
 "The train is cheaper?" meets "Three times the price" below it, and the two fares, 732 and 236, come in from the left. The number on it leads to your own words, where you said the opposite in passing.
 
-![The whole birthday board: the voice message and five sources on the left; on the right the goal, two limits, three venues that each run through four things that matter, and who does what in which week](exhibit-tree.webp)
+![The whole birthday board: the voice message and five sources on the left; on the right the goal, two limits, three venues that each run through four things that matter, and who does what in which week](docs/exhibit-tree.webp)
 
 ## Where ideas have to be compared
 
 **Where to have it?** Three places leave the question, and each runs through the four things that matter. The line has a gap where a place does not hold: Tom would miss the lake house, Aunt Ros cannot get in, and it costs too much. It has a question mark where nobody knows yet, and "look at the garden gate" in next week's list points at it. Each thing that matters is tied to the idea it comes from.
 
-![Three venues each run through four things that matter, with crosses where they do not hold and a question mark where nobody looked](exhibit-ways.webp)
+![Three venues each run through four things that matter, with crosses where they do not hold and a question mark where nobody looked](docs/exhibit-ways.webp)
 
 The board does not pick a winner. Say that eating and leaving is fine, and that gap closes; say that money is not the point after all, and it falls away for every place. The line you choose turns thick. The same cells can be read as a table.
 
@@ -40,13 +61,20 @@ The board does not pick a winner. Say that eating and leaving is fine, and that 
 
 Each of these is drawn in the place of its own question, among the rest. A question that cuts across the whole board gets a tab, where the same ideas take other places. Ask one the board has no answer for, and the agent lays the ideas out for it.
 
+The birthday is in the repository, with its invented sources:
+
+```
+python3 skills/exhibit/scripts/build.py skills/exhibit/example/birthday/exhibit.json /tmp/birthday
+python3 skills/exhibit/scripts/board.py serve /tmp/birthday
+```
+
 ## Several boards in one conversation
 
 A second subject, a later version of the same thinking, or a side of the matter with ideas of its own gets a board of its own. They open at one address, and one the agent builds later joins them while you watch. The name at the top unrolls the list of them, each with what sets it apart from the board you are on and the number of things on it that wait for you. The list stays open while you go from one to another and rolls up when you turn to the board. <kbd>B</kbd> opens it, and <kbd>[</kbd> and <kbd>]</kbd> go to the board before and the one after without it.
 
 A board you come back to is as you left it. Between two versions of the same board you stay at the same idea. What stands elsewhere moves there before your eyes, and a line says how many ideas were added, dropped or changed and takes you to them one by one.
 
-![The list of two boards, unrolled from the name at the top: the birthday, and the same birthday in the garden. The board shows the three places again; the garden now has one step and a plank, a line below says one idea more, two fewer, three changed](exhibit-boards.webp)
+![The list of two boards, unrolled from the name at the top: the birthday, and the same birthday in the garden. The board shows the three places again; the garden now has one step and a plank, a line below says one idea more, two fewer, three changed](docs/exhibit-boards.webp)
 
 You can open an empty board, copy one to go on from it, rename them, put them in another order, and put away those you are done with.
 
@@ -93,13 +121,28 @@ The evidence is mixed, and it shaped the design.
 
 None of these studies tested `exhibit`.
 
-## Start
+## What it draws on
 
-Install [awase](../README.md#install), then ask your agent to take something apart: a message you wrote, a decision you are stuck on, a report you have to judge. In Claude Code the command is `/awase:exhibit`.
+- Ding et al., [Citations and Trust in LLM Generated Responses](https://arxiv.org/abs/2501.01303) (2025), and Kim et al., [Fostering Appropriate Reliance on Large Language Models](https://arxiv.org/abs/2502.08554) (2025): a citation raises trust even when it is random, and reliance on wrong answers falls when sources are provided. Each idea is tied to what it rests on by a number and a line, and the agent's own steps are marked as its own.
+- Barbara Tversky's [Visualizing Thought](https://www.tc.columbia.edu/faculty/bt2158/faculty-profile/files/2011_Tversky_VisualizingThoughts.pdf) (2011): what is closer in thought is put closer on the page, readers of English lay time out from left to right, and an arrow is read as a relation that runs one way. The side an idea stands on says what it does to the one it goes on from.
+- MindNode's [Automatic Layout with a Personal Touch](https://mindnode.com/post/automatic-layout-with-a-personal-touch) lets one node leave the layout while the rest keep to it; here an idea let go in the open stays there, not settled yet.
+- tt-a1i's [HTML Canvas](https://github.com/tt-a1i/html-canvas) puts live prototypes in frames on a canvas, with a verdict and pinned notes on each; `exhibit` shows finished pages the same way, reads the same tags in a page, and takes over the choices made there.
+- Going from one board to another: [tldraw](https://tldraw.dev/sdk-features/pages) keeps your place on each page, and Keynote's [Magic Move](https://support.apple.com/guide/keynote/tanff5ae749e/mac) moves what two slides share and dissolves the rest.
+- Innei's [Artideck](https://github.com/Innei/artideck) shows on each comment whether the agent has read it and is working on it; `exhibit` follows what you changed the same way, and says when it was read and not answered.
+- Anthropic's [skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices): prefer scripts for deterministic operations. What can be checked is in the build script, and what needs judgment is in prose.
 
-The birthday is in the repository, with its invented sources:
+## Beside it
+
+[awase](https://github.com/Fldicoahkiin/awase) divides the work between you and the agent: what to find out, what to decide, what to hand to a fresh context. `exhibit` is where the reasoning and the result are laid in front of you. Each works without the other.
+
+## Tests
 
 ```
-python3 skills/exhibit/scripts/build.py skills/exhibit/example/birthday/exhibit.json /tmp/birthday
-python3 skills/exhibit/scripts/board.py serve /tmp/birthday
+python3 -m unittest discover tests
 ```
+
+The tests build the example boards, check what the build accepts and refuses, and run the agent's commands against a served board. They need `git`. With Playwright and its Chromium installed, they also use the board in a browser; without, those tests are skipped. The board in `docs/introduction` cites this page by line, so a changed line needs its citation changed with it.
+
+## License
+
+MIT
