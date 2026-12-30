@@ -254,9 +254,6 @@ class Introduction(unittest.TestCase):
     def test_chinese_introduction_cites_what_stands_there(self):
         self.builds(SKILL.parent.parent / "docs" / "introduction" / "zh.json")
 
-    def test_second_birthday_board_cites_what_stands_there(self):
-        self.builds(SKILL / "example" / "birthday" / "garden.json")
-
 
 if __name__ == "__main__":
     unittest.main()

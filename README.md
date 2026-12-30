@@ -8,7 +8,7 @@ You talk for a minute, the agent answers with two pages, and you say "fine, go a
 
 `exhibit` lays the same answer out on a board on your own machine. Your words and what the agent found stand on the left, whole. What the agent made of them stands on the right. A stretch of your message that an idea rests on has a number, and the idea has the same number. All of it is there from the start: you move over the board and read, and there is nothing to unfold.
 
-**[Try it here](https://fldicoahkiin.github.io/exhibit/)** ([中文](https://fldicoahkiin.github.io/exhibit/zh/)). The page is a board, and on it `exhibit` introduces itself: it takes one reader's question apart, says when a board is the wrong answer, and what nobody knows yet. The reader is invented. The other sources are real: this guide, the build refusing a false quote, published studies. What the agent inferred is dotted. The name at the top leads to the other boards, among them the birthday from this page and its next version.
+**[Try it here](https://fldicoahkiin.github.io/exhibit/)** ([中文](https://fldicoahkiin.github.io/exhibit/zh/)). The page is a board, and on it `exhibit` introduces itself: it takes one reader's question apart, says when a board is the wrong answer, and what nobody knows yet. The reader is invented. The other sources are real: this guide, the build refusing a false quote, published studies. What the agent inferred is dotted. The name at the top leads to the other language.
 
 [![The board that introduces exhibit: what is hard, how the board answers it, what must not be lost, when to use a chat, a document or a board, and what nobody knows yet](docs/exhibit-introduction.webp)](https://fldicoahkiin.github.io/exhibit/)
 
