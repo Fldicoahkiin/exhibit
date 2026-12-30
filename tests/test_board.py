@@ -998,6 +998,14 @@ class Tree(Browser):
                 self.assertEqual(page.evaluate(STRUCK), [])
                 page.keyboard.press("Escape")
 
+    def test_line_to_a_detail_goes_round_what_carries_the_detail(self):
+        for parent, joins, title, words in (("money", "and", "No second trip", "nothing silly"), ("No second trip", "because", "The year is tight", "Money is tight this year")):
+            at = next(i for i, n in self.board()["nodes"].items() if i == parent or n["key"] == parent)
+            subprocess.run([sys.executable, "-B", str(SCRIPT), "add", str(self.folder), at, "--joins", joins, "--title", title, "--from", "talk", words], check=True, capture_output=True, timeout=60)
+        page = self.open(size=(1600, 1000))
+        expect(page.locator(".leaf", has_text="The year is tight")).to_be_visible()
+        self.assertEqual(page.evaluate(STRUCK), [])
+
     def test_whole_chain_comes_into_the_window_and_back(self):
         page = self.open(size=(1000, 800))
         self.thing(page, "ten").click()

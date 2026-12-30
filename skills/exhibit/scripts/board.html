@@ -583,7 +583,7 @@ function plane(o){
   /* A thing and all that goes on from it, placed around its own top left corner. */
   function block(i){
     var s=sz(i),w=s.w,h=s.h,l=[{i:i,x:0,y:0,w:w,h:h}],K={right:[],left:[],down:[],up:[],under:[]},n=node(i),free_=n.kind==="idea"&&n.state!=="proposed",low=h,high=0,first={};
-    twigs(i).forEach(function(k){if(k.kind==="idea"&&claims()[k.id])return;var d=sideOf(k),c=block(k.id);way[k.id]={p:i,d:d};if((d==="right"||d==="left")&&twigs(k.id).some(function(q){return !(q.kind==="idea"&&claims()[q.id])&&sideOf(q)===(d==="right"?"left":"right");})){way[k.id].rise=12-c.y0;c.y0-=24;c.h+=24;}K[d].push({k:k,b:c});});
+    twigs(i).forEach(function(k){if(k.kind==="idea"&&claims()[k.id])return;var d=sideOf(k),c=block(k.id);way[k.id]={p:i,d:d};if((d==="right"||d==="left"||d==="under")&&twigs(k.id).some(function(q){return !(q.kind==="idea"&&claims()[q.id])&&sideOf(q)===(d==="left"?"right":"left");})){way[k.id].rise=12-c.y0;c.y0-=24;c.h+=24;}K[d].push({k:k,b:c});});
     if(o.slot&&o.slot.parent===i){var t={k:{id:"*",order:0},b:boxOf([{i:"*",x:0,y:0,w:sz("*").w,h:sz("*").h}])},L0=K[o.slot.side||"right"],at_=L0.map(function(e){return e.k.id;}),ix=o.slot.a?at_.indexOf(o.slot.a)+1:0;L0.splice(ix,0,t);}
     ["right","left"].forEach(function(d){
       var L=K[d],r=d==="right",y=0,at_=[],dy,PX=reachOf(d);if(!L.length){if(free_)l.push(slot(i,d,OF[d],null,null,r?w+PX:-PX-120,h/2-14));return;}
@@ -712,7 +712,7 @@ function limb(i,spot){
     var on=Math.max(x1+4,a.x-far+(W?W+12:8));o.d="M"+x1+" "+yb+"H"+on+swing(on,yb,x2-(Math.abs(ya-yb)<1.5?0:6),ya)+"H"+x2;
     if(r==="because")o.tip=arrow(x2+1,ya,1,0);if(W)o.say=[on-W/2-3,yb-9];o.zone=[a.x-far,Math.min(ya,yb)-20,a.x,Math.max(ya,yb)+4];return o;
   }
-  if(q.d==="under"){var xu=a.x+10;o.d=bend([[xu,a.y+a.h-1],[xu,yb],[b.x+3,yb]],7);o.w=1.6;return o;}
+  if(q.d==="under"){var xu=a.x+10;if(q.rise){var uu=b.y-q.rise,cu=b.x+Math.min(28,b.w/2);o.d=bend([[xu,a.y+a.h-1],[xu,uu],[cu,uu],[cu,b.y-3]],7);o.w=1.6;return o;}o.d=bend([[xu,a.y+a.h-1],[xu,yb],[b.x+3,yb]],7);o.w=1.6;return o;}
   // against, or simply below or above
   var no=r==="but",up=q.d==="up",hung=!up&&twigs(q.p).some(function(k){return shape.way[k.id]&&shape.way[k.id].d==="under";});o.start=i;if(no)o.no=1;
   if(hung){var xl=a.x-14,ye=a.y+Math.max(a.h-9,Math.min(a.h/2+6,30));o.d=bend([[b.x-1,yb],[xl,yb],[xl,ye],[a.x-(no?5:1),ye]],10);if(no)o.tip=bar(a.x-4,ye,1,0);if(W)o.say=[b.x-W/2-6,yb-10];return o;}
